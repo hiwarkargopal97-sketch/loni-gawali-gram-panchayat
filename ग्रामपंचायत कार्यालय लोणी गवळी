@@ -14,7 +14,49 @@
 <section id="notices"><h2>सूचना व ग्रामसभा</h2><p>सध्या नवीन सूचना उपलब्ध नाहीत. नवीन सूचना कार्यालयाकडून प्रसिद्ध केल्या जातील.</p><button onclick="home()">मुख्य पान</button></section>
 <section id="services"><h2>नागरिक सेवा व अर्ज</h2><p>जन्म-मृत्यू दाखला, रहिवासी दाखला, नमुना ८ उतारा व इतर सेवांसाठी ग्रामपंचायत कार्यालयाशी संपर्क साधा.</p><button onclick="home()">मुख्य पान</button></section>
 <section id="schemes"><h2>शासकीय योजना</h2><p>शासकीय योजनांची माहिती व अर्ज प्रक्रियेसाठी ग्रामपंचायत कार्यालयात चौकशी करा.</p><button onclick="home()">मुख्य पान</button></section>
-<section id="works"><h2>विकासकामे</h2><p>गावातील विकासकामांची छायाचित्रे व तपशील येथे प्रसिद्ध करता येतील.</p><button onclick="home()">मुख्य पान</button></section>
+
+<section id="works">
+  <h2>🏗️ गावातील विकासकामे</h2>
+  <p>ग्रामपंचायतीच्या विकासकामांची छायाचित्रे</p>
+
+  <input type="file" id="workPhoto" accept="image/*" multiple>
+  <button onclick="addWorkPhotos()">+ फोटो जोडा</button>
+
+  <div id="workGallery" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;"></div>
+
+  <button onclick="home()">मुख्य पान</button>
+</section>
+
+<script>
+function addWorkPhotos() {
+  const files = document.getElementById("workPhoto").files;
+  const gallery = document.getElementById("workGallery");
+
+  for (const file of files) {
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      const div = document.createElement("div");
+      div.style.width = "140px";
+
+      const img = document.createElement("img");
+      img.src = e.target.result;
+      img.style.width = "100%";
+      img.style.borderRadius = "10px";
+
+      const name = document.createElement("p");
+      name.textContent = file.name;
+
+      div.appendChild(img);
+      div.appendChild(name);
+      gallery.appendChild(div);
+    };
+
+    reader.readAsDataURL(file);
+  }
+}
+</script>
+
 <section id="complaint"><h2>तक्रार नोंदणी — नमुना</h2><small>हा नमुना फॉर्म आहे. माहिती पाठवली किंवा साठवली जात नाही.</small><form onsubmit="event.preventDefault();alert('ही फक्त नमुना नोंद आहे. तक्रार पाठवली गेलेली नाही. कार्यालयाशी संपर्क साधा.');"><p><label>पूर्ण नाव<br><input required style="width:100%;padding:10px"></label></p><p><label>मोबाईल क्रमांक<br><input required pattern="[0-9]{10}" inputmode="numeric" style="width:100%;padding:10px"></label></p><p><label>तक्रारीचा तपशील<br><textarea required style="width:100%;padding:10px" rows="3"></textarea></label></p><button>नमुना तपासा</button></form><button onclick="home()">मुख्य पान</button></section>
 <section id="contact"><h2>संपर्क</h2><p>ग्रामपंचायत कार्यालय लोणी गवळी<br>ता. मेहकर, जि. बुलढाणा<br>मोबाईल: <a href="tel:9767040640">9767040640</a></p><button onclick="home()">मुख्य पान</button></section>
 </main><footer>ग्रामपंचायत लोणी गवळी • नागरिक सेवा</footer>
